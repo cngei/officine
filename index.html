@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Officine 2027 - CNGEI</title>
+<meta name="claude:search" content="Portale delle Officine 2027 della Branca Rover CNGEI, sabato 6 e domenica 7 marzo 2027. Elenco di 32 Officine in 14 regioni con ricerca e filtri per regione, tema e spunto. Schede con titolo, luogo, abstract e ritrovo, nei colori verdi del sito nazionale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --verde-scuro:#0D5130;
+    --verde:#2C6A46;
+    --menta:#AFF1C3;
+    --fondo:#F6FBF3;
+    --rosso:#EB212E;
+    --testo:#1d2b23;
+    --grigio:#5b6b61;
+    --bordo:#dfe9dc;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Montserrat,Arial,sans-serif;background:var(--fondo);color:var(--testo);line-height:1.55;font-size:15px}
+  a{color:var(--verde-scuro)}
+  img{max-width:100%;display:block}
+
+  /* ---------- testata ---------- */
+  .top{background:#fff;border-bottom:1px solid var(--bordo)}
+  .top-in{max-width:1200px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
+  .top-in img{height:52px;width:52px;flex:none;object-fit:contain}
+  .logoR{object-fit:contain;aspect-ratio:1/1}
+  .top-in .brand{font-weight:800;color:var(--verde-scuro);text-transform:uppercase;letter-spacing:.02em;font-size:20px;line-height:1.1}
+  .top-in .brand small{display:block;font-weight:600;font-size:12px;letter-spacing:.06em;color:var(--verde)}
+  .top-in .back{margin-left:auto;font-weight:700;font-size:13px;text-transform:uppercase;text-decoration:none;border:2px solid var(--verde-scuro);border-radius:99px;padding:8px 16px;white-space:nowrap}
+  .top-in .back:hover{background:var(--verde-scuro);color:#fff}
+
+  /* ---------- hero ---------- */
+  .hero{max-width:1200px;margin:0 auto;padding:44px 20px 28px;display:grid;grid-template-columns:150px 1fr;gap:32px;align-items:center}
+  .hero .logoR{width:190px;height:190px;max-width:none;margin:-20px}
+  .hero h1{margin:0 0 10px;color:var(--rosso);font-weight:800;text-transform:uppercase;font-size:clamp(34px,5.4vw,62px);line-height:1.02}
+  .hero .date{display:inline-block;background:var(--verde-scuro);color:var(--menta);font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.04em;border-radius:99px;padding:8px 18px}
+  .intro{max-width:1200px;margin:0 auto;padding:0 20px 8px}
+  .intro p{max-width:820px;margin:0 0 14px;font-size:16px}
+  .numeri{list-style:none;padding:0;margin:18px 0 6px;display:flex;flex-wrap:wrap;gap:12px}
+  .numeri li{background:#fff;border:1px solid var(--bordo);border-radius:var(--radius);padding:14px 20px;min-width:150px}
+  .numeri b{display:block;font-size:30px;font-weight:800;color:var(--verde-scuro);line-height:1}
+  .numeri span{font-size:13px;font-weight:600;color:var(--grigio);text-transform:uppercase;letter-spacing:.03em}
+
+  /* ---------- filtri ---------- */
+  .filtri{position:sticky;top:0;z-index:20;background:var(--verde-scuro);box-shadow:0 4px 14px rgba(0,0,0,.12);margin-top:26px}
+  .filtri-in{max-width:1200px;margin:0 auto;padding:14px 20px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:10px;align-items:center}
+  .filtri input,.filtri select{width:100%;font:inherit;font-size:14px;padding:11px 14px;border-radius:99px;border:2px solid transparent;background:#fff;color:var(--testo);outline:none;appearance:none}
+  .filtri select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230D5130' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:34px}
+  .filtri input:focus,.filtri select:focus{border-color:var(--menta)}
+  .filtri .reset{font:inherit;font-weight:700;font-size:13px;text-transform:uppercase;color:var(--menta);background:transparent;border:2px solid var(--menta);border-radius:99px;padding:10px 16px;cursor:pointer;white-space:nowrap}
+  .filtri .reset:hover{background:var(--menta);color:var(--verde-scuro)}
+  .conta{max-width:1200px;margin:0 auto;padding:18px 20px 0;font-weight:600;color:var(--grigio);font-size:14px}
+
+  /* ---------- regioni e card ---------- */
+  main{max-width:1200px;margin:0 auto;padding:0 20px 40px}
+  .regione{margin-top:34px}
+  .regione h2{margin:0 0 16px;font-size:24px;font-weight:800;text-transform:uppercase;color:var(--verde-scuro);display:flex;align-items:baseline;gap:12px;border-bottom:3px solid var(--menta);padding-bottom:8px}
+  .regione h2 small{font-size:13px;font-weight:600;color:var(--grigio);text-transform:none}
+  .griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:20px}
+  .card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 2px 10px rgba(13,81,48,.08);display:flex;flex-direction:column}
+  .foto{position:relative;aspect-ratio:16/9;background:var(--verde-scuro);overflow:hidden}
+  .foto img{position:relative;width:100%;height:100%;object-fit:cover}
+  .foto .ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:18px 20px;color:#fff}
+  .foto .ph .big{font-size:64px;font-weight:800;line-height:.9;opacity:.95}
+  .foto .ph .lab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.85;margin-top:6px}
+  .foto .num{position:absolute;top:12px;left:12px;background:#fff;color:var(--verde-scuro);font-weight:800;font-size:13px;border-radius:99px;padding:4px 11px}
+  .t-giustizia{background:linear-gradient(135deg,#0D5130 0%,#2C6A46 100%)}
+  .t-sostenibilita{background:linear-gradient(135deg,#2C6A46 0%,#5fae7a 100%)}
+  .t-solidarieta{background:linear-gradient(135deg,#E2CBA2 0%,#cdb184 100%)}
+  .t-solidarieta .ph{color:#4E370E}
+  .t-pace{background:linear-gradient(135deg,#AFF1C3 0%,#8fdcaa 100%)}
+  .t-pace .ph{color:#0D5130}
+  .corpo{padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+  .corpo h3{margin:0;font-size:19px;font-weight:700;line-height:1.25;color:var(--verde-scuro)}
+  .badge{display:inline-block;background:var(--rosso);color:#fff;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-radius:99px;padding:3px 10px;margin-left:6px;vertical-align:middle}
+  .luogo{display:flex;gap:6px;align-items:flex-start;font-weight:600;font-size:14px;color:var(--verde)}
+  .luogo svg{flex:none;margin-top:2px}
+  .abs{margin:0;font-size:14.5px;white-space:pre-line}
+  .abs.chiuso{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+  .leggi{align-self:flex-start;font:inherit;font-weight:700;font-size:13px;text-transform:uppercase;color:var(--verde-scuro);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
+  .chip{font:inherit;font-size:12.5px;font-weight:600;border-radius:99px;padding:6px 12px;cursor:pointer;line-height:1.2;text-align:left}
+  .chip.tema{background:var(--verde-scuro);color:#fff;border:1px solid var(--verde-scuro)}
+  .chip.spunto{background:#fff;color:var(--verde-scuro);border:1px solid var(--verde)}
+  .chip:hover{filter:brightness(1.1)}
+  details.ritrovo{border:1px solid var(--bordo);border-radius:12px;background:var(--fondo)}
+  details.ritrovo summary{cursor:pointer;list-style:none;padding:10px 14px;font-weight:700;font-size:13px;text-transform:uppercase;color:var(--verde-scuro);display:flex;justify-content:space-between;align-items:center}
+  details.ritrovo summary::-webkit-details-marker{display:none}
+  details.ritrovo summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--verde-scuro);border-bottom:2px solid var(--verde-scuro);transform:rotate(45deg);transition:transform .2s;margin-left:10px}
+  details.ritrovo[open] summary::after{transform:rotate(-135deg)}
+  details.ritrovo p{margin:0;padding:0 14px 12px;font-size:14px}
+  .vuoto{display:none;text-align:center;padding:50px 20px;color:var(--grigio);font-weight:600}
+
+  /* ---------- piede ---------- */
+  footer{background:var(--verde-scuro);color:#fff;margin-top:30px}
+  .piede{max-width:1200px;margin:0 auto;padding:36px 20px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+  .piede h2{margin:0;font-size:22px;font-weight:800;text-transform:uppercase;color:var(--menta)}
+  .piede a.btn{display:inline-block;background:var(--menta);color:var(--verde-scuro);font-weight:700;text-transform:uppercase;font-size:14px;text-decoration:none;border-radius:99px;padding:12px 22px}
+  .piede small{display:block;width:100%;opacity:.7;font-size:12px}
+
+  @media (max-width:900px){
+    .filtri-in{grid-template-columns:1fr 1fr}
+    .filtri-in .cerca{grid-column:1/-1}
+    .filtri .reset{grid-column:1/-1}
+  }
+  @media (max-width:600px){
+    .hero{grid-template-columns:1fr;gap:16px;padding-top:28px}
+    .hero .logoR{width:130px;height:130px;margin:-14px}
+    .top-in .brand{font-size:16px}
+    .top-in .back{padding:7px 12px;font-size:11px}
+    .griglia{grid-template-columns:1fr}
+    .filtri{position:static}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a href="https://cngei.it" aria-label="CNGEI - sito nazionale"><img src="img/loghi/CNGEI.png" alt="Logo CNGEI" onerror="this.style.visibility='hidden'"></a>
+    <div class="brand">Officine 2027<small>Branca Rover - CNGEI</small></div>
+    <a class="back" href="https://cngei.it/giovani/rover/">Torna al sito</a>
+  </div>
+</header>
+
+<section class="hero">
+  <img class="logoR" src="img/loghi/BRANCA_R_b_color.png" alt="Logo Branca R CNGEI" onerror="this.style.visibility='hidden'">
+  <div>
+    <h1>Officine</h1>
+    <span class="date">Sabato 6 e domenica 7 marzo 2027</span>
+  </div>
+</section>
+
+<section class="intro">
+  <p>Un weekend, tante città, un'Officina da scegliere. Ogni Officina è un'esperienza di cittadinanza attiva e responsabile, costruita sul territorio, da vivere insieme a Rover di tutta Italia.</p>
+  <p>Usa la ricerca e i filtri per trovare l'Officina che fa per te.</p>
+  <ul class="numeri" id="numeri"></ul>
+</section>
+
+<div class="filtri">
+  <div class="filtri-in">
+    <input class="cerca" id="q" type="search" placeholder="Cerca per titolo, città, parola..." aria-label="Cerca">
+    <select id="fRegione" aria-label="Regione"><option value="">Tutte le regioni</option></select>
+    <select id="fTema" aria-label="Tema cittadinanza attiva"><option value="">Tutti i temi</option></select>
+    <select id="fSpunto" aria-label="Spunto Coraggiosamente"><option value="">Tutti gli spunti</option></select>
+    <button class="reset" id="reset" type="button">Azzera</button>
+  </div>
+</div>
+
+<div class="conta" id="conta"></div>
+<main id="lista"></main>
+<div class="vuoto" id="vuoto">Nessuna Officina corrisponde alla ricerca. Prova a cambiare i filtri.</div>
+
+<footer>
+  <div class="piede">
+    <h2>Vuoi saperne di più?</h2>
+    <a class="btn" href="https://cngei.it/giovani/rover/">Scopri la Branca Rover</a>
+    <small>CNGEI - Corpo Nazionale Giovani Esploratori ed Esploratrici Italiani</small>
+  </div>
+</footer>
+
+<script>
+/*
+  DATI DELLE OFFICINE
+  Testi riportati alla lettera dal documento "Abstract - Dati per Sito".
+  Foto: mettere il file nella cartella img/ con il numero dell'Officina (es. img/01.jpg).
+  Se la foto non c'è, la card mostra un riquadro colorato con il numero.
+*/
+const OFFICINE = [
+{n:"01",regione:"Calabria",titolo:`Ora d'aria`,tema:"Giustizia",spunto:"Sviluppo sostenibile (proposte di WOSM)",luogo:"Reggio Calabria",
+ritrovo:`Arrivo entro le 16 di sabato, partenza dalle 15 di domenica`,
+abstract:`L'Officina offre l'occasione di guardare dentro una realtà che spesso resta ai margini dello sguardo: il carcere. Ci interrogheremo su cosa significhino davvero pena, libertà e rieducazione, e su quanto la realtà carceraria sia vicina o lontana dal principio costituzionale che vorrebbe la pena orientata al reinserimento. Lo faremo anche grazie al contributo di volontarie che frequentano il carcere da quasi dieci anni, con loro sperimenteremo i laboratori di lettura che propongono ogni settimana, per capire come un libro possa diventare uno strumento di libertà in un luogo chiuso. Rifletteremo poi sulla giustizia minorile, con l'aiuto di un pedagogista esperto, e sulle ultime leggi in materia: punire o educare? Ne analizzeremo gli effetti per capire quale idea di responsabilità e di giovinezza ci sia dietro le scelte legislative. Il punto è osservare con sguardo critico le vecchie strutture e le novità normative, per capire se siano necessarie o se esistano strade alternative. Un'opportunità per i Rover e le Rover di diventare protagonisti del proprio tempo, imparando a mettere in discussione il presente per costruire una giustizia più giusta. "Fare giustizia è molto più che condannare a una pena". Elvio Fassone`},
+
+{n:"02",regione:"Campania",titolo:`Sotto un’altra lente`,tema:"Sostenibilità sociale e ambientale",spunto:"Sviluppo sostenibile (proposte di WOSM)",luogo:"Napoli",
+ritrovo:`Arrivo: Stazione Napoli Centrale ore 15:30 (non oltre le 17) Partenza: Stazione Napoli Centrale ore 15:30`,
+abstract:`Intorno a noi succede sempre più di quanto pensiamo: quante cose non notiamo dei luoghi che viviamo ogni giorno? Per questo, abbiamo immaginato di guardare attraverso le lenti della fotocamera la realtà che passa inosservata nel Rione Sanità, un quartiere antico e complesso nel cuore di Napoli. Sperimentati nella fotografia sociale e vieni a mettere a fuoco ciò che di solito sfugge allo sguardo nel miscuglio di street art, pizze, vicoli e sguardi delle persone.`},
+
+{n:"03",regione:"Campania",titolo:`Upcycling factory`,tema:"Sostenibilità sociale e ambientale",spunto:"Sviluppo sostenibile (proposte di WOSM)",luogo:"Napoli",
+ritrovo:`ritrovo di sabato ore 14:00 piazza Garibaldi Napoli partenza domenica ore 15:00 piazza Garibaldi`,
+abstract:`Hai vecchi jeans dimenticati in un cassetto, vecchie tovaglie, lenzuola consumate o scampoli che non sai come utilizzare? Partecipa alla nostra officina di riciclo creativo dedicato al mondo tessile: un laboratorio pratico per trasformare tessuti dismessi in accessori, complementi d’arredo e oggetti unici. Un percorso pensato per riscoprire il valore della materia tessile e combattere lo spreco, sperimentando tecniche manuali e sartoriali accessibili a tutti. Dalla progettazione al prodotto finito, imparerai a combinare colori, trame e consistenze diverse per creare qualcosa di nuovo, utile e personalizzato da portare a casa.`},
+
+{n:"04",regione:"Emilia Romagna",titolo:`Pasolini e Mattei: Scomodi da Morire`,tema:"Giustizia",spunto:"Storie di coraggio",luogo:"Bologna",
+ritrovo:`Via Borgonuovo, 4, 40125 Bologna BO ore 16:00 Via Dino Campana 4 Bologna ore 15:00`,
+abstract:`Pasolini e Mattei sono stati due personaggi molto diversi tra loro, ma entrambi hanno lasciato un segno importante nella storia italiana. Il primo, scrittore, poeta e regista, non aveva paura di esprimere le proprie idee, anche quando erano scomode, e di andare controcorrente. Il secondo ha avuto un ruolo fondamentale nello sviluppo economico ed energetico del nostro Paese. Le loro vite si sono concluse in circostanze ancora oggi discusse e ricche di interrogativi. Chi erano davvero? Cosa hanno rappresentato e cosa ci hanno lasciato? E soprattutto, cosa sappiamo delle loro morti? Durante questo weekend proveremo a conoscere le loro storie e ad approfondire due vicende che continuano a far discutere ancora oggi.`},
+
+{n:"05",regione:"Emilia Romagna",titolo:`L’antifascismo per i borghi di Parma`,tema:"Giustizia",spunto:"Storie di coraggio",luogo:"Parma",
+ritrovo:`Ore 15 stazione ferroviaria di Parma Ore 16 stazione ferroviaria di Parma`,
+abstract:`Trattare il tema della Resistenza e dell’antifascismo a Parma è un’occasione preziosa per collegare la storia locale a valori universali, come libertà, giustizia e solidarietà. Questa officina sarà un’occasione non solo per raccontare i fatti storici, ma anche per riviverli attraverso i luoghi simbolo della città: Parma, infatti, porta impressi i segni della lotta per la libertà, dalla memoria delle barricate all’impegno dei partigiani. Pensiamo che riflettere su questi temi sia fondamentale per i giovani: il fascismo e le ingiustizie contro cui i partigiani hanno lottato non sono relegati alla storia, ma trovano ancora eco nel presente. Attraverso il confronto con questa eredità, possiamo chiederci quali siano le sfide di oggi e come possiamo, nel nostro piccolo, incarnare quei valori nella nostra vita quotidiana.`},
+
+{n:"06",regione:"Emilia Romagna",titolo:`Al servizio della natura`,tema:"Sostenibilità sociale e ambientale",spunto:"Sviluppo sostenibile (proposte di WOSM)",luogo:"Borgo val di Taro",
+ritrovo:`Stazione FS di Parma, 14.30, orario limite 15.00`,
+abstract:`Molti di voi hanno sperimentato cosa vuol dire camminare nella natura, immergersi nel verde, ascoltare i richiami degli animali e il silenzio degli alberi. Ma in questo periodo tutto questo non è scontato, qual è il rapporto dell’uomo con la natura? Come viene tutelata? Cosa è necessario fare per poterla salvaguardare? Insieme scopriremo che cos’è, come viene gestita e perché esiste una riserva naturale. Ma non solo! Avremo la possibilità di vivere la riserva, osservare ciò che ci circonda, imparare a riconoscere piante e animali. La notte sarà nostra amica e le stelle ci accompagneranno in una passeggiata notturna per scoprire come la natura non dorma mai. Non dimentichiamo che tutto questo è possibile grazie a sforzi di volontari che si impegnano nella salvaguardia del patrimonio naturalistico, è per questo che daremo il nostro contributo concreto prestando attività di servizio presso la stessa riserva che abbiamo imparato a conoscere! Se il servizio e l’ambiente sono le cose che vi stanno maggiormente a cuore, questa è l’officina adatta a voi!`},
+
+{n:"07",regione:"Friuli Venezia Giulia",titolo:`I sogni di Marco Cavallo`,tema:"Sostenibilità sociale e ambientale",spunto:"La voce dei rover (Speak Up)",luogo:"Trieste, Parco di San Giovanni",
+ritrovo:`Ritrovo: Stazione FS Trieste Centrale, ore 15.00 Partenza: Stazione FS Trieste Centrale, ore 16.00`,
+abstract:`Era il manicomio di Trieste, ora è un parco aperto alla cittadinanza. Era un luogo di dolore, ora è un luogo di crescita, salute e consapevolezza. In questa cornice, dove la cura lenisce la sofferenza, impareremo i primi passi per prenderci cura l'un l'altro partendo dai nostri pensieri fino ai nostri sogni rispettando il valore della nostra unicità, accompagnati da un cavallo azzurro come il cielo che da mezzo secolo accompagna chi vuole guarire la propria anima ferita.`},
+
+{n:"08",regione:"Lazio",titolo:`L'Alchimista Verde: Sfida di Sostenibilità in Cucina`,tema:"Sostenibilità sociale e ambientale",spunto:"Problem solving e pensiero creativo (STEAM)",luogo:"Roma",
+ritrovo:`Ritrovo: Sabato 6 Marzo 2027, ore 14.30-15:00 — Stazione Roma Termini, uscita Binario 1 davanti alla farmacia di stazione. Partenza: Domenica 7 Marzo 2027, ore 16:00 Stazione Roma Termini`,
+abstract:`Sai creare un piatto da ristorante stellato senza far pagare il conto al pianeta? Dimentica la solita lezione su come differenziare i rifiuti: qui la sostenibilità si gioca nel piatto. Nessuna rinuncia e niente "piatti tristi". La cucina vegetale è una sfida tecnica in cui consistenze, contrasti e abbinamenti diventano un esperimento di laboratorio. In squadra scoprirete quanto "costa" davvero al pianeta ogni ingrediente. Poi si passa ai fornelli: prepareremo insieme un menu completo, dall'antipasto al dolce, tra mani in pasta, assaggi, errori, idee folli e qualche colpo di genio. Alla fine porterete in tavola un menù fatto con le vostre mani, buono da mangiare e più leggero per la Terra. Porta con te un grembiule, fame e voglia di sperimentare. La cucina del futuro la inventate voi.`},
+
+{n:"09",regione:"Lazio",titolo:`Roma Città Aperta`,setup:true,tema:"Giustizia",spunto:"Storie di coraggio",luogo:"Roma",
+ritrovo:`Stazione Termini, ritrovo ore 15:00 partenza ore 16:00`,
+abstract:`Roma città del cinema coraggioso! Dalla visione collettiva del film "Roma Città Aperta" (1945, regia di R. Rossellini), che racconta i fatti della Resistenza romana contro il nazifascismo, andiamo oltre il solito giro turistico della Capitale. Attraverso l'esperienza cinematografica entriamo davvero nella città e nelle sue storie. Partendo da questo capolavoro del neorealismo italiano, girato pochi mesi dopo la liberazione della città, vi facciamo conoscere Roma e la sua anima più popolare, ci interroghiamo insieme su come il cinema racconta la storia e la realtà che viviamo, seguendo le tracce di chi ha lottato per la Libertà!`},
+
+{n:"10",regione:"Lazio",titolo:`Un mare di cambiamento`,tema:"Sostenibilità sociale e ambientale",spunto:"Storie di coraggio",luogo:"Anzio",
+ritrovo:`Arrivo Stazione di Lido di Lavinio ore 15.30 di Sabato Partenza Stazione di Lido di Lavinio ore 15.00 di Domenica`,
+abstract:`E se bastasse un fine settimana per lasciare un piccolo segno positivo sul territorio? Tra legno, attrezzi, sabbia e mare, vivremo due giornate all'insegna della cittadinanza attiva, della sostenibilità e del servizio. Il sabato, presso la Pineta Campana, uno spazio immerso nel verde gestito dagli Scout del territorio, ci metteremo alla prova, dando nuova vita a materiali di recupero e costruendo panche, tavoli e altri elementi di arredo attraverso il lavoro manuale, la creatività e la collaborazione. La domenica ci aspetta il mare! Insieme ai volontari di Retake Anzio, realtà impegnata nella rigenerazione degli spazi pubblici e nella promozione della cittadinanza attiva, ci prenderemo cura di un tratto del nostro litorale, liberandolo dai rifiuti e contribuendo alla sua riqualificazione, anche attraverso gli arredi costruiti il giorno precedente. Scopriremo come cittadini e volontari possano trasformare spazi trascurati in luoghi di bellezza, incontro e condivisione, restituendoli alla comunità. Non serve essere esperti falegnami o attivisti ambientali: bastano la voglia di mettersi in gioco, di sporcarsi le mani e il coraggio di non restare indifferenti. Perché anche un piccolo gesto può generare un mare di cambiamento. E tu, che segno vuoi lasciare?`},
+
+{n:"11",regione:"Lazio",titolo:`Roma Express`,tema:"Solidarietà",spunto:"Problem solving e pensiero creativo (STEAM)",luogo:"Roma",
+ritrovo:`Stazione Roma Termini - 15.00`,
+abstract:`Siete pronti a partecipare alla prima edizione di Roma Express? In questa prima edizione verrete messi alla prova con gli altri concorrenti nella più grande avventura che avrete mai fatto, il percorso vi farà attraversare i quartieri di Roma come mai avete fatto prima. Il vostro percorso partirà dall'antica Roma del Colosseo e del Circo Massimo, per poi infine catapultarci nella moderna Roma dei murales. In questo viaggio affronterete sfide di ogni genere, risolverete enigmi, interpreterete lingue a voi sconosciute e proverete cibi che vi faranno ribrezzo. Tutto questo per vivere la vera essenza di Roma. Quindi, siete pronti a partecipare a questa avventura?`},
+
+{n:"12",regione:"Liguria",titolo:`Tutti sotto lo stesso cielo`,tema:"Giustizia",spunto:"La voce dei rover (Speak Up)",luogo:"Genova",
+ritrovo:`15.00 stazione Piazza Principe`,
+abstract:`Che cos'è il carcere? A cosa serve davvero? E cosa succede quando una persona, dopo aver scontato la propria pena, torna a far parte della società? Tutti sotto lo stesso cielo è un’officina in cui avremo l'occasione di confrontarci e riflettere insieme sul tema del carcere, sulla sua evoluzione negli ultimi anni e sul ruolo che dovrebbe avere nella nostra società. Attraverso attività, momenti di confronto e discussione, proveremo a guardare il carcere da prospettive diverse, mettendo in discussione pregiudizi e idee spesso date per scontate. Ci chiederemo cosa significhi rieducare, quali opportunità debbano essere offerte a chi ha commesso un reato e come costruire percorsi di reinserimento nella comunità. Tutti sotto lo stesso cielo nasce da un'idea semplice ma fondamentale: siamo tutti cittadini, con gli stessi diritti e la stessa dignità. Perché una società giusta non è soltanto quella che sa punire, ma anche quella che sa offrire nuove possibilità.`},
+
+{n:"13",regione:"Liguria",titolo:`L'amore ai tempi dell'IA`,tema:"Pace",spunto:"La voce dei rover (Speak Up)",luogo:"Genova",
+ritrovo:`Sabato 6 ore 15,00 stazione FS di Genova Piazza Principe Domenica 7 ore 15,30 stazione FS di Genova Piazza Principe`,
+abstract:`Torna l'Officina sul benessere psicologico e relazionale: uno spazio sicuro, inclusivo e non giudicante per esplorare il legame tra salute mentale e relazioni affettive. Oggi emozioni, intimità e modalità di relazione attraversano anche schermi, algoritmi, social media e intelligenza artificiale: chatbot che simulano ascolto ed empatia, filtri e standard estetici irrealistici, aspettative rapide e spesso distorte. Vogliamo analizzare cosa cambia in queste dinamiche, partendo dai vissuti reali e costruendo strumenti concreti per scegliere con consapevolezza e autodeterminazione. Il percorso si articola in tre momenti:
+- Educazione di genere e stereotipi: un confronto intergenere e intergenerazionale per decostruire le aspettative legate ai ruoli di genere e vedere come influenzano ancora il modo in cui viviamo l'affettività, il conflitto, il bisogno di vicinanza o la protezione di sé.
+- Relazioni sane, consenso e confini: un lavoro condiviso per andare oltre i copioni stereotipati e le scorciatoie digitali, mettendo al centro ascolto attivo, consenso esplicito e continuo, confini chiari, libertà individuale e reciprocità.
+- Salute mentale e abitudini quotidiane con Progetto Itaca: un laboratorio finale con i volontari di Progetto Itaca per mettere in relazione benessere psicologico e routine di tutti i giorni — ritmi di vita, riposo, uso delle tecnologie, gestione dello stress e cura di sé.
+Non serve avere già tutte le risposte: l'Officina è un luogo in cui portare domande aperte, ascoltare prospettive diverse e rafforzare uno sguardo critico su ciò che favorisce il benessere collettivo e personale.`},
+
+{n:"14",regione:"Lombardia",titolo:`L'anima del violino - Un viaggio tra musica, emozioni e liuteria`,tema:"Solidarietà",spunto:"Problem solving e pensiero creativo (STEAM)",luogo:"Cremona",
+ritrovo:`Stazione FS di Cremona - 16:00 Stazione FS di Cremona - 16:00`,
+abstract:`La musica è molto più di una successione di note: è un linguaggio universale, capace di attraversare culture, raccontare storie e dare voce a ciò che spesso le parole non riescono a esprimere. Può evocare ricordi, trasmettere emozioni e diventare uno strumento per conoscere meglio sé stessi e relazionarsi con gli altri. Proprio da questo legame tra musica ed emozioni nasce il nostro viaggio alla scoperta della musicoterapia: un mondo in cui suoni, ritmi e melodie diventano strumenti di ascolto, comunicazione ed espressione personale. Ma cosa si nasconde dietro il suono di uno strumento? Come nasce quella magia che ci permette di provare emozioni anche senza parole? Lo scopriremo avvicinandoci alla tradizione liutaia di Cremona, città in cui arte, ingegno e passione si incontrano da secoli. Due giorni per mettersi in ascolto, esplorare nuove forme di espressione e scoprire il legame tra chi crea la musica, chi la ascolta e chi la vive.`},
+
+{n:"15",regione:"Lombardia",titolo:`A Scout is a friend to animals`,tema:"Giustizia",spunto:"Storie di coraggio",luogo:"Milano",
+ritrovo:`Milano Centrale`,
+abstract:`Gli animali sono qualcuno o sono qualcosa? Con il cane giochiamo, il gatto lo coccoliamo, il criceto lo teniamo in camera. Ma ci sono anche altri animali che conosciamo molto meno e che quasi mai incontriamo da vicino. Perché ci sentiamo vicini ad alcuni e lontani da altri? Con la nostra Legge ci impegniamo a rispettare e proteggere anche gli animali. Ma cosa significa davvero? Lo scopriremo insieme a chi li salva, li cura e vive con loro ogni giorno. A due passi da Milano incontreremo e ascolteremo le storie di animali liberati dallo sfruttamento e di chi, con coraggio, si schiera al loro fianco per difenderli e prendersene cura ogni giorno. Non ci limiteremo ad ascoltare: ci sarà anche un’occasione di servizio, con le mani in pasta. E allora, gli animali sono qualcuno o qualcosa? Lo scoprirai in un'esperienza che ti porterai dentro e riporterai alla tua Compagnia.`},
+
+{n:"16",regione:"Lombardia",titolo:`Astronomia for dummies`,tema:"Pace",spunto:"Storie di coraggio",luogo:"Lecco",
+ritrovo:`Stazione di Lecco, 16:00`,
+abstract:`Hai sognato almeno una volta di partire per lo spazio? Ti affascinano le storie e le leggende che circondano pianeti e costellazioni? Perfetto: sei il/la compagn* di viaggio ideale per l’avventura che sta per iniziare! Quest’anno a Lecco ti aspetta una super officina di astronomia: un’esperienza che ti porterà a scoprire curiosità sorprendenti, storie incredibili e meraviglie cosmiche che ti lasceranno senza parole. Parleremo di stelle “for dummies”: in modo semplice, divertente e con la guida di persone davvero competenti. Insomma… ci sarà un sacco di spazio per voi! Non vogliamo fare troppi spoiler, ma possiamo dirti che incontreremo astronomi top, entreremo in un planetario e avremo la possibilità di osservare da vicino il cielo stellato. Non ti basta ancora? Ok, allora aggiungiamo che… siamo pure super simpatici. Non vediamo l’ora di partire insieme per questo viaggio stellare!`},
+
+{n:"17",regione:"Marche",titolo:`Da cosa nasce cosa - Un'officina di creatività, riuso ed economia circolare per l'autofinanziamento!`,tema:"Sostenibilità sociale e ambientale",spunto:"Sviluppo sostenibile (proposte di WOSM)",luogo:"Ancona",
+ritrovo:`16.00 al Laboratorio Tecnico Via Marchetti Ancona (300 metri dalla Stazione Ferroviaria)`,
+abstract:`La creatività nasce dalla curiosità, dall'osservazione e dalla capacità di sperimentare. Ma soprattutto dalla possibilità di guardare le cose in modo diverso, immaginando per loro nuove forme e nuove funzioni. Significa alle volte sperimentare il "copiare bene"... E se anche ciò che consideriamo uno scarto potesse diventare una risorsa? Inizieremo il nostro percorso proprio da questa domanda, incontrando un'esperienza imprenditoriale che ha fatto dell'economia circolare la propria sfida: trasformare un prodotto di scarto come l'olio esausto in una risorsa per realizzare un detersivo. Un'occasione per capire che dietro la sostenibilità non ci sono soltanto buone intenzioni, ma idee, processi e scelte concrete capaci di cambiare il modo in cui produciamo e consumiamo. Dalla teoria passeremo poi alla pratica, mettendo alla prova fantasia e manualità in una serie di laboratori di riuso creativo. Cosa può nascere da una vecchia videocassetta? Una lampada! E da un freno di bicicletta? Un orologio! E da un vecchio vinile? Uno svuotatasche! Realizzeremo lampade con VHS, barattoli e tronchi di legno, orologi con freni di biciclette e vecchi LP, portapenne con floppy disk e altre creazioni. Ci sarà anche spazio per sperimentare come allestire e presentare un banchetto espositivo, valorizzando gli oggetti realizzati, e per conoscere la città che ci ospita attraverso un giro alla scoperta dei suoi luoghi e delle sue particolarità. Perché da cosa nasce cosa: a volte basta cambiare prospettiva per scoprire che quello che consideravamo uno scarto può essere l'inizio di qualcosa di nuovo.`},
+
+{n:"18",regione:"Piemonte",titolo:`Europride 2027`,tema:"Solidarietà",spunto:"La voce dei rover (Speak Up)",luogo:"Torino (Sede scout)",
+ritrovo:`Ritrovo Torino Porta Susa alle 14,30, Torino Porta Susa alle 15,30`,
+abstract:`Le strade di Torino stanno per accendersi... Ma prima della musica, dei colori e dei centomila passi del corteo di giugno, c'è una città fatta di storie invisibili, battaglie quotidiane e persone che chiedono solo di esistere alla luce del sole. In due giorni intensissimi entreremo nel dietro le quinte di EuroPride 2027 insieme alle associazioni del Coordinamento Pride, attraverseremo esperienze immersive su identità, linguaggio e diritti, ascolteremo chi lotta sul territorio nazionale e locale e disegneremo insieme le azioni, i messaggi e l'accoglienza che porteremo in piazza a giugno.`},
+
+{n:"19",regione:"Puglia",titolo:`Bassi che rompono il silenzio`,tema:"Sostenibilità sociale e ambientale",spunto:"La voce dei rover (Speak Up)",luogo:"Bari",
+ritrovo:`15:30 Stazione Bari Centrale`,
+abstract:`Tekno, radici e coraggio per cambiare il ritmo. Dietro la cassa dritta e le basse frequenze della musica tekno ed elettronica c'è molto più di una semplice festa. C'è un laboratorio umano in cui la cultura popolare e le radici della nostra terra dialogano con i linguaggi contemporanei, creando uno spazio di espressione, ascolto e solidarietà aperto a tutti. Ci ritroviamo a Bari per conoscere da vicino gli spazi sociali e le realtà culturali indipendenti che ogni giorno educano allo stare insieme e alla partecipazione. Un percorso per scoprire come al Sud si costruiscono luoghi di aggregazione sani e liberi, e per ricordarci che il contributo di ognuno è fondamentale per far crescere la comunità.`},
+
+{n:"20",regione:"Puglia",titolo:`Operazione Alba`,tema:"Giustizia",spunto:"La voce dei rover (Speak Up)",luogo:"Molfetta",
+ritrovo:`RITROVO: Stazione di Molfetta, ore 15. PARTENZA: Stazione di Molfetta, ore 15.`,
+abstract:`L’organizzazione Nuovo Sole ha un messaggio per te: «La profonda crisi che attraversa il nostro Paese è ormai giunta al culmine. Il regime ha consolidato il proprio potere, soffocando ogni forma di dissenso e rinchiudendo chi ha osato immaginare un futuro diverso. Ma non tutto è perduto. C'è ancora chi resiste e crede nel cambiamento. Se hai ricevuto questo messaggio, non è un caso: le tue capacità possono fare la differenza! La nostra missione è ambiziosa: espugnare la grande prigione di Stato e liberare i prigionieri politici, uomini e donne che custodiscono idee e visioni capaci di cambiare il destino del Paese. Non sarà un'impresa semplice: enigmi, codici da decifrare e prove difficili metteranno alla prova il tuo ingegno, il tuo coraggio e la tua capacità di collaborare. Serviranno astuzia, fiducia reciproca e spirito di sacrificio: nessuno potrà farcela da solo! Una volta liberati i prigionieri, potremo unire le nostre forze e le loro idee per elaborare un piano concreto e porre fine alla crisi che attanaglia il Paese. Il cambiamento non accade da solo. Qualcuno deve avere il coraggio di iniziare. E tu, cosa intendi fare? Restare a guardare o unirti alla squadra e diventare parte della resistenza? La missione sta per cominciare. Noi ti aspettiamo!»`},
+
+{n:"21",regione:"Puglia",titolo:`Un viaggio al di là dello schermo`,tema:"Sostenibilità sociale e ambientale",spunto:"Problem solving e pensiero creativo (STEAM)",luogo:"Bari",
+ritrovo:`appuntamento 15:30 stazione di Bari ripartenza 16:00 stazione di Bari`,
+abstract:`Quante volte vi è capitato di sentirvi ancorat* dal telefono? E ogni tanto vi sentite stanch* della monotonia della vita quotidiana? Questa è l'officina giusta per voi, in questi 2 giorni parleremo insieme della dipendenza dallo schermo e alcuni modi per contrastarla. Vedremo cos'è un hobby e quali sono le cose che valgono il nostro tempo e ci sperimenteremo nel metterli a servizio della comunità, per far riscoprire la bellezza della disconnessione.`},
+
+{n:"22",regione:"Sardegna",titolo:`Tra terra e mare pagaiando insieme`,tema:"Sostenibilità sociale e ambientale",spunto:"Sviluppo sostenibile (proposte di WOSM)",luogo:"Cagliari",
+ritrovo:`Inizio: spiaggia di Cala Mosca, Cagliari ore 15.00 Fine: parco naturale di Molentargius, Cagliari ore 15.00`,
+abstract:`Hai voglia di un'officina che ti faccia vivere la natura da vicino, tra avventura, scoperta e voglia di metterti in gioco? Ci incontreremo a Cagliari per due giorni in cui terra e mare saranno i protagonisti, ma anche i luoghi da conoscere, rispettare e proteggere. Sabato pomeriggio partiremo alla scoperta della Sella del Diavolo, uno dei luoghi più suggestivi di Cagliari. Cammineremo lungo i suoi sentieri, tra panorami mozzafiato e scorci sul mare, ma proveremo anche a guardare questo territorio con occhi diversi: quanto e come l'uomo ha modificato il paesaggio? Quali segni ha lasciato il suo passaggio? E cosa succede quando le nostre attività non tengono conto degli equilibri naturali? Domenica mattina ci sposteremo nel Parco Naturale di Molentargius, dove ci aspettano due esperienze: una doppia avventura in kayak, per esplorare il parco dall'acqua e osservare da vicino il suo ambiente naturale, con la possibilità di ammirare i meravigliosi fenicotteri rosa, e un'attività di servizio ambientale: ci rimboccheremo le maniche per un clean up, contribuendo concretamente alla cura e alla salvaguardia del territorio. Perché conoscere un luogo è il primo passo per imparare a rispettarlo, ma è solo attraverso le nostre scelte e le nostre azioni che possiamo prendercene davvero cura. Due giorni tra sentieri, pagaie, natura e servizio, per vivere un'avventura insieme e lasciare il mondo un po' migliore di come lo abbiamo trovato.`},
+
+{n:"23",regione:"Sardegna",titolo:`Rumore`,tema:"Giustizia",spunto:"Storie di coraggio",luogo:"Porto Torres-Asinara",
+ritrovo:`Porto-Torres H13:00 c/o Casa delle Associazioni - Sede Scout CNGEI Porto Torres H 16:00 c/o casa delle Associazioni - Sede Scout CNGEI Possibilità di essere ospitati se si arriva il giorno prima.`,
+abstract:`"Sull'isola del silenzio, due uomini hanno scritto le pagine che hanno fatto più rumore". Il coraggio fa rumore. IL TEMA C'è stato un tempo in cui il silenzio era la regola. Poi, a Palermo, in un'aula costruita come un bunker, un gruppo di magistrati, testimoni e uomini e donne comuni ha deciso di rompere quel silenzio. Il Maxi processo di Falcone e Borsellino ha dimostrato che la paura si può attraversare e che le idee, quando qualcuno ci mette le gambe, camminano davvero. L'OBIETTIVO Non vogliamo solo raccontare una storia: vogliamo capire cosa ci chiede oggi. Che cosa significa essere coraggiosi a diciott'anni? Dove, nella nostra quotidianità, c'è un silenzio da rompere? RUMORE è un'occasione per trasformare la legalità da parola da manuale a scelta personale, da vivere da Rover, cioè in cammino e al servizio degli altri. LA CORNICE Un'isola che per decenni è stata sinonimo di silenzio e isolamento. Proprio qui, nell'estate del 1985, due magistrati hanno scritto le pagine che avrebbero rotto il silenzio di Cosa Nostra. Oggi l'Asinara è un parco senza traffico né rumore, con sentieri da percorrere a piedi, mare aperto, gli asinelli bianchi e le mura di un carcere che oggi possono raccontare storie di coraggio. Qui il silenzio diventa ascolto, e l'ascolto diventa voce.`},
+
+{n:"24",regione:"Trentino Alto Adige",titolo:`Testa in officina`,tema:"Sostenibilità sociale e ambientale",spunto:"La voce dei rover (Speak Up)",luogo:"Rovereto",
+ritrovo:`Sede Clan della Sezione di Rovereto, Via Valbusa Grande 17 entro le ore 15, partenza dopo le ore 14.30`,
+abstract:`EMOZIONI IN MODALITÀ TURBO? Pensieri a mille, emozioni che fanno casino e la testa che sembra un motore fuori giri? È il momento di fermarsi… ma solo per ripartire meglio! Benvenuti a TESTA IN OFFICINA: un pit-stop speciale dedicato alle Rover e ai Rover dove non si sta seduti ad ascoltare ma ci si sporca le mani con giochi, sfide, esperienze e confronti senza filtri. Durante il weekend metteremo le mani nei nostri ingranaggi: impareremo a riconoscere quello che proviamo, a dare un nome alle emozioni e a capire cosa ci stanno comunicando. Perché le emozioni non sono un problema da nascondere, né il pilota automatico che prende il volante al posto nostro. Sono parte di noi ed imparare a conoscerle può aiutarci ad inserire la marcia giusta. Sei pronto/a a metterti in gioco, smontare qualche convinzione e trovare gli strumenti per guidare al meglio le tue emozioni?`},
+
+{n:"25",regione:"Trentino Alto Adige",titolo:`Caffè LetteraRio`,tema:"Pace",spunto:"Storie di coraggio",luogo:"Trento",
+ritrovo:`Stazione FS Trento ore 14.30 Stazione FS Trento ore 14.30`,
+abstract:`Oggi siamo abituati a pensare la pausa caffè come un momento breve, un break di pochi minuti tra un impegno e l’altro della nostra giornata. Qualche chiacchiera veloce con un compagno di classe o un amico, un’occhiata alle notizie del giorno sul nostro smartphone, un giro di cucchiaino nella tazzina e via di nuovo con la quotidiana frenesia. C’è stato un tempo però in cui il caffè era una bevanda da sorseggiare lentamente e in compagnia, un ritaglio della propria giornata dedicato alla conversazione e all’ascolto. Ti piacerebbe partecipare ad un lussureggiante e ampolloso caffè letterario? Sì, proprio come quelli nati nella Francia del ‘700, i salotti intellettuali che in quegli anni si sparsero a macchia d’olio nelle principali città europee. Potresti trovarti a discutere di politica, di arte e letteratura, di innovazioni importanti, ma soprattutto di... PACE, impegno civile, culturale e sociale! Ti aspettiamo in un'intima e suggestiva location dell'800 per trascorrere un rilassante pomeriggio di confronto e per condividere assieme pensieri, vissuti ed esperienze sul tema della pace.`},
+
+{n:"26",regione:"Toscana",titolo:`Pagaiare il Cambiamento`,tema:"Sostenibilità sociale e ambientale",spunto:"Sviluppo sostenibile (proposte di WOSM)",luogo:"Firenze",
+ritrovo:`Firenze (Stazione di Santa Maria Novella) Sabato dalle 15:00 alle 17:00 (arrivo). Domenica partenza alle 15:00`,
+abstract:`Cosa vedi quando guardi un fiume che attraversa una città? Un tempo i fiumi davano vita alle città nate sulle loro sponde. Oggi a Firenze in pochi considerano l'Arno un posto da vivere: l'alluvione del '66 ha radicalmente allontanato i cittadini dal proprio fiume; nessuno ci nuota più; nessuno se ne cura e nel frattempo è diventato una discarica a cielo aperto. E se potessi cambiare questo sguardo? Salirai assieme ad altri rover su un dragon boat. Imparerai a pagaiare allo stesso ritmo e a portare la barca lungo il fiume, per poi cominciare la pesca più strana che tu abbia mai fatto: hai mai tirato su una bicicletta fuori da un fiume? Tutto quello che non dovrebbe esserci dentro uscirà dall'acqua. Un week-end di servizio dove sarai protagonista di un'idea di città più sostenibile tra canoe e visioni del futuro più verdi. Vieni a pagaiare assieme a noi!`},
+
+{n:"27",regione:"Toscana",titolo:`Dare spazio alle idee, costruire il cambiamento!`,setup:true,tema:"Sostenibilità sociale e ambientale",spunto:"La voce dei rover (Speak Up)",luogo:"Firenze",
+ritrovo:`Il ritrovo è a Firenze, Via dei Sette Santi, 54 dalle 15.30 -> <a href="https://maps.app.goo.gl/aYi3Mztjxy9jstmn7" target="_blank" rel="noopener">mappa</a> La partenza è da Firenze alle 15.00`,
+abstract:`La nostra è una società dove si sente il bisogno sempre maggiore di far valere la propria voce e di interrogarsi su cosa significhi esattamente il termine “libertà di espressione”. Per rispondere a questa domanda entra nel mondo di LUMEN, scopri una realtà che ha scelto di fare della partecipazione, della condivisione e dell'impegno collettivo il motore dei propri progetti. Avremo l'occasione di conoscere da vicino l'associazione, le persone che ne fanno parte e il percorso che l'ha portata a diventare una realtà attiva sul territorio. Non saremo però soltanto spettatori: attraverso il servizio, potremo dare anche noi il nostro contributo, collaborando ai loro progetti e vivendo in prima persona questa esperienza. Un'occasione per avvicinarci a un modo diverso di vivere gli spazi e la comunità, scoprendo concretamente il valore della partecipazione, della libertà di espressione e della possibilità di dare voce alle proprie idee. Perché costruire un domani migliore significa anche trovare il coraggio di mettersi in gioco, entrando in una comunità in continua evoluzione e, perché no, farlo in perfetto stile scout!`},
+
+{n:"28",regione:"Toscana",titolo:`Codice rosso: pronti a fare la differenza`,tema:"Solidarietà",spunto:"Storie di coraggio",luogo:"Bagni di Lucca",
+ritrovo:`ritrovo sabato 6 alle 14:30 presso la stazione di Bagni di Lucca Fornoli partenza domenica 7 alle 17:00 dalla stazione di Bagni di Lucca Fornoli`,
+abstract:`Hai mai sognato di essere una risorsa capace di fare la differenza? Questa è la tua occasione per trasformare il desiderio di aiutare in un’azione concreta! Vivrai un’esperienza immersiva nel mondo delle emergenze, scoprendo come si allestisce e si gestisce un campo operativo, quali sono le sue diverse configurazioni, le accortezze da conoscere e le decisioni da affrontare. Potrai inoltre conoscere e sperimentare in prima persona diverse tipologie di soccorso e le loro peculiarità. Ma non sarà solo un’esperienza operativa: entrerai nel cuore della Croce Rossa Italiana, scoprendo i suoi valori, la sua missione umanitaria e il suo impatto in Italia e nel mondo, anche nei contesti più fragili e instabili, con l’obiettivo di portare aiuto, speranza e pace. E tu, sei pronto a metterti in gioco? Entra anche tu in questa realtà, vivi lo spirito di squadra e scopri cosa significa essere parte di una missione che non conosce confini.`},
+
+{n:"29",regione:"Veneto",titolo:`La Severissima Repubblica di Venezia`,tema:"Giustizia",spunto:"La voce dei rover (Speak Up)",luogo:"Venezia",
+ritrovo:`Stazione di Venezia S. Lucia alle 15.30.`,
+abstract:`La città di Venezia è cambiata: i fasti e gli splendori della Serenissima Repubblica sono ormai alle sue spalle. Avventuratevi tra le silenziose calli e le chiassose piazze di Venezia, alla (ri)scoperta delle sue antiche leggi e tradizioni, per capire come un Doge e i suoi Consiglieri del passato giudicherebbero la loro "nuova" città.`},
+
+{n:"30",regione:"Veneto",titolo:`Rover in Love`,tema:"Sostenibilità sociale e ambientale",spunto:"La voce dei rover (Speak Up)",luogo:"Verona",
+ritrovo:`Ritrovo: Stazione dei treni di Verona Porta Nuova alle 16:00 di sabato 6 marzo Partenza: Stazione dei treni di Verona Porta Nuova alle 16:00 di domenica 7 marzo`,
+abstract:`Cos’è l’Amore per noi Rover? Shakespeare scriveva: “Ogni ferita è un piacere, ogni rabbia è un amore”. Oggi siamo ancora d’accordo con questa visione? Le relazioni sentimentali e romantiche, raccontate da chi ci ha preceduto, ci rappresentano tuttora? Vogliamo continuare a sognare l’amore tormentato, raccontato nelle grandi tragedie romantiche? Nella cornice di Verona, definita la “Città dell'Amore” per eccellenza, ripercorreremo la storia di “Romeo e Giulietta” per decostruirla, riscriverla e reinterpretarla con occhi nuovi e più consapevoli. Dal 1600 a oggi, ciò che la società considera "normale" nelle relazioni è cambiato radicalmente. Ma cos’è davvero normale quando si parla di sentimenti? Cosa rientra nei canoni della società e cosa, secondo noi, dovrebbe farne parte? Cosa, invece, vorremmo smettesse di essere socialmente accettato? L’Amore ha molteplici sfaccettature, ma nella frenesia quotidiana difficilmente troviamo il tempo di analizzarle e discuterle tutte. Ancora più raramente troviamo persone disposte a confrontarsi con noi e a tenere la mente aperta. Questa Officina sarà l’occasione perfetta per dare spazio alle nostre voci: riscrivere la storia per guardare al futuro. Quali passi chiediamo alla nostra comunità di compiere quando si parla di relazioni, affetto e sentimenti? Ti aspettiamo per aiutarci a rispondere! La tua voce conta, fatti sentire!`},
+
+{n:"31",regione:"Veneto",titolo:`Ea Venexia dei poareti`,tema:"Solidarietà",spunto:"Storie di coraggio",luogo:"Venezia",
+ritrovo:`16.00 davanti alla stazione di Venezia Santa Lucia`,
+abstract:`Ciao, siamo la sezione di Venezia. Ti proponiamo un’incredibile caccia al tesoro per le calli della Serenissima alla scoperta della storia e della cultura popolare della città. Ti renderai conto che la Repubblica più lussuosa della sua epoca era anche tra le più altruiste; infatti già nel 1600 durante la peste, la città aveva pensato alle prime attività di volontariato per aiutare le persone meno facoltose. Ora anche tu, a distanza di 400 anni, potrai dare il tuo contributo per questa nobile causa. Tra volontariato e incontri con professionisti del sociale scoprirai un lato nuovo e nascosto di questa bellissima città.
+
+In veneziano
+Ciao fioi, semo ea Sexion de Venexia. Te proponemo na incredibie caccia al tesoro par e calli dea Serenissima, aea scoperta dea storia e dea cultura popoear dea città. Ti te renderà conto che ea Repubblica più iussosa dea so epoca gera anca tra e più altruiste; infatti già nel 1600 durante ea peste, ea città gaveva pensà ae prime atività de volontariato par darghe na man ae persone manco fortunae. Desso anca ti, dopo 400 anni, ti podarà dar el to aiuto par sta nobie causa. Sarà da far volontariato, conoser gente chea lavora coi poareti e scoprir un novo ato de sta beissima città.`},
+
+{n:"32",regione:"Veneto",titolo:`Eco-kit x Eco-hike`,tema:"Sostenibilità sociale e ambientale",spunto:"Sviluppo sostenibile (proposte di WOSM)",luogo:"Sona (VR)",
+ritrovo:`Stazione di Verona Porta Nuova`,
+abstract:`Sulla Strada a Impatto Zero: crea il tuo kit da hike (e finanzia la prossima ER!). Camminare nella Natura lasciando il mondo un po’ migliore di come lo abbiamo trovato non è solo un motto: è una sfida concreta. Se vuoi metterti alla prova, questo laboratorio pratico fa per te. Niente teoria noiosa, ma mani in pasta per imparare a creare da zero il tuo kit da escursione 100% naturale e biodegradabile: zero plastica nello zaino, zero residui chimici nei torrenti e nei boschi. Ecco cosa realizzeremo insieme:
+- Zaino leggero e pelle protetta: creeremo saponi e shampoo solidi (salvaspazio, leggeri e a prova di perdita nello zaino), unguenti per le labbra, creme solari e lozioni antizanzare naturali. Tutto il necessario per lavarsi e proteggersi in hike senza inquinare l'ambiente.
+- Cambusa zero rifiuti: diremo addio alla pellicola usa e getta realizzando i "bee wrap", pratici panni in lino e cera d'api lavabili e riutilizzabili, perfetti per avvolgere i panini e conservare il cibo in uscita.
+- Idee per l'autofinanziamento: impareremo a formulare candele e profumi naturali, prodotti artigianali facili da replicare insieme in sede e perfetti da vendere ai banchetti per finanziare le vostre prossime attività.
+Un’occasione per acquisire competenze pratiche, scoprire trucchetti sostenibili per la vita all'aria aperta e portare a casa ricette semplici da rifare in Compagnia.`}
+];
+
+/* ---------------- logica della pagina ---------------- */
+const $ = s => document.querySelector(s);
+const unici = k => [...new Set(OFFICINE.map(o => o[k]))].sort((a,b)=>a.localeCompare(b,'it'));
+const REGIONI = [...new Set(OFFICINE.map(o => o.regione))]; // ordine del documento
+const temaClasse = t => ({"Giustizia":"t-giustizia","Sostenibilità sociale e ambientale":"t-sostenibilita","Solidarietà":"t-solidarieta","Pace":"t-pace"})[t] || "t-giustizia";
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+
+// numeri in alto
+$("#numeri").innerHTML = [
+  [OFFICINE.length,"Officine"],
+  [REGIONI.length,"Regioni"],
+  [unici("tema").length,"Temi di cittadinanza attiva"],
+  [unici("spunto").length,"Spunti Coraggiosamente"]
+].map(([n,l]) => `<li><b>${n}</b><span>${l}</span></li>`).join("");
+
+// menu dei filtri
+const riempi = (sel, valori) => valori.forEach(v => sel.insertAdjacentHTML("beforeend", `<option>${esc(v)}</option>`));
+riempi($("#fRegione"), REGIONI);
+riempi($("#fTema"), unici("tema"));
+riempi($("#fSpunto"), unici("spunto"));
+
+const pin = '<svg width="14" height="16" viewBox="0 0 24 28" aria-hidden="true"><path fill="currentColor" d="M12 0C5.4 0 0 5.2 0 11.7 0 20.4 12 28 12 28s12-7.6 12-16.3C24 5.2 18.6 0 12 0zm0 16a4.3 4.3 0 1 1 0-8.6 4.3 4.3 0 0 1 0 8.6z"/></svg>';
+
+// inquadratura delle singole foto: i loghi (18, 27) si vedono interi
+const STILE_FOTO = {
+  "15":"object-position:50% 46%",
+  "25":"object-position:50% 42%",
+  "23":"object-position:50% 27%",
+  "10":"object-position:50% 0%",
+  "04":"object-fit:contain;background:#fff",
+  "16":"object-position:50% 100%",
+  "18":"object-fit:contain;background:#fff",
+  "27":"object-fit:contain;background:#000",
+  "26":"object-position:50% 0%",
+  "30":"object-position:50% 12%"
+};
+function card(o){
+  return `<article class="card" data-n="${o.n}">
+    <div class="foto ${temaClasse(o.tema)}">
+      <div class="ph"><div class="big">${o.n}</div><div class="lab">${esc(o.tema)}</div></div>
+      <img src="img/${o.n}.jpg"${STILE_FOTO[o.n] ? ` style="${STILE_FOTO[o.n]}"` : ""} alt="" loading="lazy" onerror="this.remove()">
+      <span class="num"${["10","23","25"].includes(o.n) ? ` style="top:auto;bottom:12px"` : ""}>Officina ${o.n}</span>
+    </div>
+    <div class="corpo">
+      <h3>${esc(o.titolo)}${o.setup ? '<span class="badge">Officina Set Up</span>' : ''}</h3>
+      <div class="luogo">${pin}<span>${esc(o.luogo)}</span></div>
+      <p class="abs chiuso">${esc(o.abstract)}</p>
+      <button class="leggi" type="button" hidden>Leggi tutto</button>
+      <details class="ritrovo"><summary>Ritrovo e partenza</summary><p>${o.ritrovo}</p></details>
+      <div class="chips">
+        <button class="chip tema" type="button" data-f="fTema" data-v="${esc(o.tema)}" title="Mostra solo questo tema">${esc(o.tema)}</button>
+        <button class="chip spunto" type="button" data-f="fSpunto" data-v="${esc(o.spunto)}" title="Mostra solo questo spunto">${esc(o.spunto)}</button>
+      </div>
+    </div>
+  </article>`;
+}
+
+function disegna(){
+  const q = norm($("#q").value.trim());
+  const r = $("#fRegione").value, t = $("#fTema").value, s = $("#fSpunto").value;
+  const ok = OFFICINE.filter(o =>
+    (!r || o.regione === r) && (!t || o.tema === t) && (!s || o.spunto === s) &&
+    (!q || norm([o.n,o.titolo,o.luogo,o.regione,o.abstract,o.tema,o.spunto].join(" ")).includes(q))
+  );
+  $("#lista").innerHTML = REGIONI.map(reg => {
+    const qui = ok.filter(o => o.regione === reg);
+    if(!qui.length) return "";
+    return `<section class="regione"><h2>${esc(reg)} <small>${qui.length} ${qui.length===1?"Officina":"Officine"}</small></h2><div class="griglia">${qui.map(card).join("")}</div></section>`;
+  }).join("");
+  $("#vuoto").style.display = ok.length ? "none" : "block";
+  $("#conta").textContent = ok.length === OFFICINE.length ? `${ok.length} Officine in ${REGIONI.length} regioni` : `${ok.length} Officine trovate su ${OFFICINE.length}`;
+  // mostra "Leggi tutto" solo se il testo è tagliato
+  document.querySelectorAll(".card").forEach(c => {
+    const p = c.querySelector(".abs"), b = c.querySelector(".leggi");
+    if(p.scrollHeight > p.clientHeight + 2) b.hidden = false;
+  });
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest(".leggi");
+  if(b){ const p = b.previousElementSibling; const ch = p.classList.toggle("chiuso"); b.textContent = ch ? "Leggi tutto" : "Chiudi"; return; }
+  const c = e.target.closest(".chip");
+  if(c){ $("#"+c.dataset.f).value = c.dataset.v; disegna(); $(".filtri").scrollIntoView({behavior:"smooth"}); }
+});
+["#q","#fRegione","#fTema","#fSpunto"].forEach(id => $(id).addEventListener("input", disegna));
+$("#reset").addEventListener("click", () => { $("#q").value=""; ["#fRegione","#fTema","#fSpunto"].forEach(id=>$(id).value=""); disegna(); });
+window.addEventListener("resize", () => { clearTimeout(window._rz); window._rz = setTimeout(disegna, 200); });
+disegna();
+</script>
+</body>
+</html>
